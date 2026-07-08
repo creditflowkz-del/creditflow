@@ -1,0 +1,10 @@
+# секреты не коммитим
+.streamlit/secrets.toml
+
+# питон
+__pycache__/
+*.pyc
+
+# локальные выгрузки
+output/
+*_tmp.xlsx
