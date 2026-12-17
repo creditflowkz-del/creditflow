@@ -1,0 +1,4 @@
+aiohttp>=3.9          # параллельные запросы к базе
+google-auth>=2.20     # режим --sheet (сервисный аккаунт Google)
+requests>=2.28        # нужен google-auth для запросов к Sheets API
+openpyxl>=3.1         # режим --file для .xlsx
