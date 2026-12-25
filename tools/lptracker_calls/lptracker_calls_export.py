@@ -356,6 +356,10 @@ def main() -> int:
     p.add_argument("--layout", choices=["seller", "project"], default="seller",
                    help="Раскладка папок: seller = <Сейлз>/<ГГГГ-ММ> (по умолчанию), "
                         "project = <Проект>/<ГГГГ-ММ>")
+    p.add_argument("--all-calls", action="store_true",
+                   help="Брать все записи (по умолчанию — только состоявшиеся разговоры, disposition=ANSWER)")
+    p.add_argument("--min-duration", type=int, default=0,
+                   help="Пропускать разговоры короче N секунд (по умолчанию 0 — не пропускать)")
     p.add_argument("--dry-run", action="store_true", help="Только посчитать звонки с записями, ничего не качать")
     p.add_argument("-v", "--verbose", action="store_true")
     a = p.parse_args()
@@ -421,6 +425,10 @@ def main() -> int:
                     stats["calls"] += 1
                     url = c.get("record")
                     if not url:
+                        continue
+                    if not a.all_calls and str(c.get("disposition") or "").upper() != "ANSWER":
+                        continue
+                    if int(c.get("duration") or 0) < a.min_duration:
                         continue
                     stats["with_record"] += 1
                     linkedid = str(c.get("linkedid") or "")
